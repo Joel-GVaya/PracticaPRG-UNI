@@ -1,6 +1,7 @@
 package app;
 
 import java.util.Scanner;
+import test.TestClothingItem;
 import test.TestInventory;
 import test.TestSalesRegister;
 import shop.ClothingItem;
@@ -11,10 +12,14 @@ public class main {
     private static Scanner scanner;
 
     public static void main(String[] args) {
+        ClothingItem item1 = new ClothingItem("Camisa", 25.99, 'M');
+        if (item1 != null) {
+            TestClothingItem.checkClass(item1.getClass());
+        }
+
         Inventory inventario = new Inventory(6);
         scanner = new Scanner(System.in);
 
-        // Datos de ejemplo pre-cargados
         inventario.addItem(new ClothingItem("Camisa", 25.99, 'M'));
         inventario.addItem(new ClothingItem("Pantalón", 39.99, 'L'));
         inventario.addItem(new ClothingItem("Falda", 29.99, 'S'));
@@ -22,11 +27,9 @@ public class main {
         inventario.addItem(new ClothingItem("Vestido", 49.99, 'L'));
         inventario.addItem(new ClothingItem("Camiseta", 19.99, 'S'));
 
-        // Verificaciones automáticas
         TestInventory.checkClass(inventario.getClass());
         TestSalesRegister.checkSalesRegister();
 
-        // Menú interactivo
         int opcion;
         do {
             opcion = mostrarMenu();
@@ -71,7 +74,6 @@ public class main {
                 return opcion;
             }
         } catch (NumberFormatException e) {
-            // Opción inválida
         }
         return -1;
     }

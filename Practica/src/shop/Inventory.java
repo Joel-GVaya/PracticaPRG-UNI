@@ -5,7 +5,6 @@ public class Inventory {
     private int itemLength;
     private static final int MAX_SIZE = 6;
 
-
     public Inventory(int size) {
         this.items = new ClothingItem[size];
         this.itemLength = 0;
@@ -74,17 +73,19 @@ public class Inventory {
     }
 
     @Override
-    public String toString(){
-        String linea = "Nombre \t Precio \t Talla";
-        StringBuilder sb = new StringBuilder();
-        sb.append(linea);
-        sb.append("-".repeat(linea.length()));
-        for (int i = 0; i < itemLength; i++) {
-            sb.append(items[i].toString()).append("\n");
-        }
-        return sb.toString();
-    }
+    public String toString() {
+        String texto = String.format("%-15s %-10s %-10s%n", "Nombre", "Precio", "Talla");
+        texto += "-".repeat(35) + "\n";
 
+        for (int i = 0; i < itemLength; i++) {
+            texto += String.format("%-15s %-10.2f %-10s%n",
+                    items[i].getName(),
+                    items[i].getPrice(),
+                    items[i].getSize());
+        }
+
+        return texto;
+    }
 
     /**
      * @return ClothingItem[] return the items
