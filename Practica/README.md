@@ -1,18 +1,59 @@
-## Getting Started
+# Práctica 1: Programación Orientada a Objetos - Gestión de Tienda
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Este proyecto consiste en el desarrollo de un software de gestión para una tienda de ropa ficticia (**"Strafalarius"**), que permite administrar un inventario de prendas y un registro de ventas mediante una interfaz de menú interactivo.
 
-## Folder Structure
+---
 
-The workspace contains two folders by default, where:
+## 🛠️ Entorno de Desarrollo
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+El código de esta práctica ha sido íntegramente desarrollado y testeado utilizando:
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+- **Visual Studio Code**
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+---
 
-## Dependency Management
+## 📋 Características del Sistema
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+El programa implementa las siguientes funcionalidades básicas:
+
+- Añadir prendas al inventario.
+- Consultar el stock actual de forma tabular.
+- Procesar ventas de artículos específicos.
+- Consultar estadísticas de ventas (cantidad y montante total).
+
+---
+
+## ⚙️ Configuración y Detalles de Implementación
+
+### 📦 Gestión del Inventario
+
+> **Capacidad Máxima:**
+> El límite del inventario está establecido en **10 artículos**
+> (`MAX_SIZE = 10`).
+
+> **Carga Inicial:**
+> Al iniciar el programa, el inventario ya cuenta con **6 prendas creadas por defecto**, lo cual facilita la realización de pruebas inmediatas del sistema.
+
+---
+
+### 💰 Registro de Ventas
+
+> **Nota sobre los Tests:**
+> Al realizar las pruebas de ventas procesadas, es importante notar que el sistema incluye el **precio del ítem vendido**.
+> En los tests realizados, se refleja un precio de **29.99** para el artículo vendido.
+> Este detalle se menciona para evitar confusiones al usuario al revisar el balance total de ventas.
+
+---
+
+## 🏗️ Estructura del Proyecto
+
+El código está organizado en los siguientes paquetes:
+
+```txt
+app     -> Contiene la clase Main (punto de entrada).
+shop    -> Clases ClothingItem e Inventory.
+sales   -> Clase SalesRegister para la gestión contable.
+test    -> Clases de autoevaluación:
+           - TestClothingItem
+           - TestInventory
+           - TestSalesRegister

@@ -17,7 +17,7 @@ public class main {
             TestClothingItem.checkClass(item1.getClass());
         }
 
-        Inventory inventario = new Inventory(6);
+        Inventory inventario = new Inventory(10);
         scanner = new Scanner(System.in);
 
         inventario.addItem(new ClothingItem("Camisa", 25.99, 'M'));
